@@ -89,20 +89,7 @@ Get-NetFirewallRule | Where-Object DisplayName -like "*Hardening*" | Remove-NetF
 # 2. Restaurar la telemetría base por defecto
 Set-ItemProperty -Path "HKLM:\SOFTWARE\Policies\Microsoft\Windows\DataCollection" -Name "AllowTelemetry" -Value 1
 
-🛠️ Personalización Avanzada
 
-Puedes adaptar el comportamiento del script modificando directamente las variables estructuradas en el código fuente:
-
-    Puertos adicionales: Localiza la matriz $Ports dentro de la función Close-MaliciousPorts y añade nuevos objetos clave-valor:
-    PowerShell
-
-    @{Port=1433; Name="MSSQL Server"},
-    @{Port=3306; Name="MySQL Server"}
-
-    Ruta de Auditoría: Modifica la variable global al inicio del script:
-    PowerShell
-
-    $LogPath = "D:\SecurityLogs"
 
 📄 Licencia
 
